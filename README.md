@@ -1,14 +1,28 @@
-# Ferry for Android
+<h1 align="center">Ferry for Android</h1>
 
-Standalone Android client for **Ferry** (the local-network file transfer protocol from [rustyfiles](https://github.com/gelenmedya/rustyfiles)). Transfer files between Windows, macOS, and Android on the same Wi-Fi without a full file manager.
+<p align="center">
+  <b>Fast, encrypted local-network file transfers between Windows, macOS, and Android.</b><br>
+  Standalone Android client for the <b>Ferry</b> protocol from <a href="https://github.com/gelenmedya/rustyfiles">rustyfiles</a> — no full file manager, no account, no cloud.
+</p>
+
+<p align="center">
+  <a href="https://github.com/jamesngaston/ferry-android/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/jamesngaston/ferry-android?label=release&labelColor=232326&color=38bdf8"></a>
+  <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B_(arm64_%7C_armv7_%7C_x86__64)-3d3d44?labelColor=232326">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-3d3d44?labelColor=232326"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/jamesngaston/ferry-android/releases/latest/download/ferry-android.apk"><img alt="Download APK for Android" src="https://img.shields.io/badge/Download_APK-3DDC84?style=for-the-badge&logo=android&logoColor=black"></a>
+  <a href="https://github.com/jamesngaston/ferry-android/releases"><img alt="All Releases" src="https://img.shields.io/badge/All_Releases-232326?style=for-the-badge&logo=github&logoColor=white"></a>
+</p>
 
 ## Screenshots
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/nearby-devices.jpg" width="200" alt="Nearby devices and speed test"><br><sub>Nearby Devices & Speed Test</sub></td>
-    <td align="center"><img src="docs/screenshots/transfers.jpg" width="200" alt="Active and completed transfers"><br><sub>Transfers (Mac & Windows)</sub></td>
-    <td align="center"><img src="docs/screenshots/settings.jpg" width="200" alt="Ferry Settings"><br><sub>Settings & Received Folder</sub></td>
+    <td align="center"><img src="docs/screenshots/nearby-devices.jpg" width="200" alt="Nearby devices and speed test"><br><sub>Nearby Devices &amp; Speed Test</sub></td>
+    <td align="center"><img src="docs/screenshots/transfers.jpg" width="200" alt="Active and completed transfers"><br><sub>Transfers (Mac &amp; Windows)</sub></td>
+    <td align="center"><img src="docs/screenshots/settings.jpg" width="200" alt="Ferry Settings"><br><sub>Settings &amp; Received Folder</sub></td>
     <td align="center"><img src="docs/screenshots/share-sheet.jpg" width="200" alt="Android Share Sheet"><br><sub>Android Share Sheet</sub></td>
   </tr>
 </table>
@@ -21,7 +35,7 @@ Standalone Android client for **Ferry** (the local-network file transfer protoco
 - **Send to IP fallback:** Connect directly by `IP:Port` when multicast/mDNS is blocked on a network.
 - **Speed test:** Measure upload/download throughput and round-trip time to a peer.
 - **Configurable save location:** Received files default to `Downloads/Ferry` via `MediaStore`, or you can pick any folder in Settings.
-- **Background service:** Foreground service with a `MulticastLock` and a **Stop** button on the notification.
+- **Background service:** Foreground service with a `MulticastLock` and an **Exit** button on the notification.
 
 ## Requirements
 
@@ -60,10 +74,11 @@ Prerequisites: Rust (`rustup target add aarch64-linux-android armv7-linux-androi
      ./scripts/build-apk.sh
      ```
 
-## Contributing & Security
+## Docs
 
-- See [CONTRIBUTING.md](CONTRIBUTING.md) for build, test, and pull request guidelines.
-- See [SECURITY.md](SECURITY.md) for reporting security issues privately.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — build, test, and pull request guidelines
+- [SECURITY.md](SECURITY.md) — reporting security issues privately
+- [PRIVACY.md](PRIVACY.md) — local-network activity and permissions
 
 ## License
 
