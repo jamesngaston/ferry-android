@@ -6,6 +6,7 @@ on:
     tags: ["v*"]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -17,16 +18,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates/rf-android
 
       - name: Run Rust bridge tests
         run: bash scripts/test-rust.sh
@@ -34,17 +34,27 @@ jobs:
       - name: Build native libraries and UniFFI bindings
         run: bash scripts/build-rust.sh
 
+      - name: Set up JDK 17
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Set up Gradle
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.14"
 
       - name: Build APK
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         run: |
           gradle -p android :app:assembleDebug
           cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/ferry-android.apk
 
       - name: Upload APK artifact
+        if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: ferry-android-apk
