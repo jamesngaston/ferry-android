@@ -7,15 +7,22 @@ set JNI_BASE=%ROOT%\android\app\src\main\jniLibs
 set GEN_DIR=%ROOT%\android\app\src\main\java
 
 if not defined ANDROID_HOME set ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk
-if not defined NDK_VERSION set NDK_VERSION=28.2.13676358
+if not defined NDK_VERSION (
+    for /f "delims=" %%D in ('dir /b /on "%ANDROID_HOME%\ndk" 2^>nul') do set NDK_VERSION=%%D
+)
+if not defined NDK_VERSION (
+    echo Android NDK not found under %ANDROID_HOME%\ndk. Set ANDROID_HOME or NDK_VERSION. >&2
+    exit /b 1
+)
 set NDK_BIN=%ANDROID_HOME%\ndk\%NDK_VERSION%\toolchains\llvm\prebuilt\windows-x86_64\bin
 
-if exist "C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Auxiliary\Build\vcvars64.bat" (
-    call "C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul
-) else if exist "C:\Program Files\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" (
-    call "C:\Program Files\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul
-) else if exist "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat" (
-    call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat" >nul
+if not defined VCINSTALLDIR (
+    set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
+    if exist "!VSWHERE!" (
+        for /f "usebackq delims=" %%I in (`"!VSWHERE!" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do (
+            if exist "%%I\VC\Auxiliary\Build\vcvars64.bat" call "%%I\VC\Auxiliary\Build\vcvars64.bat" >nul
+        )
+    )
 )
 
 set CC_aarch64_linux_android=%NDK_BIN%\aarch64-linux-android24-clang.cmd

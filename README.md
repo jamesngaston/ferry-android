@@ -42,9 +42,14 @@ Prerequisites: Rust (`rustup target add aarch64-linux-android armv7-linux-androi
      ./scripts/build-rust.sh
      ```
 2. Run the Rust bridge tests:
-   ```cmd
-   cargo test --manifest-path crates\rf-android\Cargo.toml
-   ```
+   - Windows:
+     ```cmd
+     scripts\test-rust.cmd
+     ```
+   - Linux / macOS:
+     ```bash
+     ./scripts/test-rust.sh
+     ```
 3. Build the APK (`debug` by default, or pass `release`):
    - Windows:
      ```cmd

@@ -12,7 +12,8 @@ You need:
 
 Run the Rust bridge tests:
 ```powershell
-cargo test --manifest-path crates/rf-android/Cargo.toml
+scripts\test-rust.cmd       # Windows
+./scripts/test-rust.sh      # Linux / macOS
 ```
 
 Build the native libraries (`librf_android.so` for `arm64-v8a`, `armeabi-v7a`, and `x86_64`), regenerate UniFFI Kotlin bindings, and assemble the APK:
