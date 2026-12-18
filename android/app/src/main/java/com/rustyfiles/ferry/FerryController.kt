@@ -121,6 +121,9 @@ object FerryController : FerryListener {
     private val _bannerMessage = MutableStateFlow<String?>(null)
     val bannerMessage: StateFlow<String?> = _bannerMessage.asStateFlow()
 
+    private val _exitRequested = MutableStateFlow(false)
+    val exitRequested: StateFlow<Boolean> = _exitRequested.asStateFlow()
+
     fun init(context: Context) {
         appContext = context.applicationContext
         val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -248,6 +251,7 @@ object FerryController : FerryListener {
                 }
             }
         }
+        _exitRequested.value = true
     }
 
     fun setReceivedFolder(uri: Uri?) {

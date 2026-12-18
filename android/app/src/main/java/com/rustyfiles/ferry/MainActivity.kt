@@ -84,6 +84,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import uniffi.rf_android.FerryOffer
 import uniffi.rf_android.FerryPeer
@@ -102,6 +104,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         requestPermissionsIfNeeded()
         handleShareIntent(intent)
+
+        lifecycleScope.launch {
+            FerryController.exitRequested.collect { shouldExit ->
+                if (shouldExit) {
+                    finishAndRemoveTask()
+                }
+            }
+        }
 
         setContent {
             val darkTheme = isSystemInDarkTheme()
