@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/jamesngaston/ferry-android/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/jamesngaston/ferry-android?label=release&labelColor=232326&color=38bdf8"></a>
-  <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B_(arm64_%7C_armv7_%7C_x86__64)-3d3d44?labelColor=232326">
+  <a href="#requirements"><img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0%2B_(arm64_%7C_armv7_%7C_x86__64)-3d3d44?labelColor=232326"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-3d3d44?labelColor=232326"></a>
 </p>
 
